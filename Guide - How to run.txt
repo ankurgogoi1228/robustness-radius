@@ -1,0 +1,102 @@
+========================================================================
+             ROBUSTNESS RADIUS SIMULATION PIPELINE GUIDE
+========================================================================
+
+WORKSPACE LOCAL PATH: D:\PYTHON\Project - Greedy
+TARGET REPOSITORY:    ankurgogoi1228/robustness-radius
+
+------------------------------------------------------------------------
+1. WORKSPACE DIRECTORY STRUCTURE
+------------------------------------------------------------------------
+To ensure your plotting script reads your data files correctly, all scripts, 
+raw .csv results, and output figures must live together in this folder:
+
+D:\PYTHON\Project - Greedy\
+│
+├── 1.py                         # Processing: AGH Course Selection (00009)
+├── 2.py                         # Processing: Mechanical Turk Dots (00024)
+├── 3.py                         # Processing: Netflix Prize Data (00004)
+├── 4.py                         # Processing: T-Shirt Selection (00012)
+├── 5.py                         # Processing: Clean Web Search (00015)
+├── syn.py                       # Impartial Culture Profile Generator
+├── plot.py                      # Master Visualizer Plotting Script
+│
+├── agh_results.csv              # Generated from 1.py
+├── dots_results.csv             # Generated from 2.py
+├── netflix_results.csv          # Generated from 3.py
+├── shirt_results.csv            # Generated from 4.py
+├── cleanweb_results.csv         # Generated from 5.py
+├── synthetic_all_rules.csv      # Generated from syn.py
+│
+├── fig_scatter_real.pdf         # Final Plot Output (Real Data)
+└── fig_scatter_synthetic.pdf    # Final Plot Output (Synthetic Data)
+
+
+------------------------------------------------------------------------
+2. PREFLIB DATASET REFERENCE MAPPING
+------------------------------------------------------------------------
+* 1.py -> AGH Course Selection (agh_results.csv)
+  - PrefLib ID: 00009
+  - Details: Institutional choices (7-9 candidates, ~150 voters).
+
+* 2.py -> Mechanical Turk Dots (dots_results.csv)
+  - PrefLib ID: 00024
+  - Details: Human visual perception tasks (4 candidates, ~800 voters).
+
+* 3.py -> Netflix Prize Data (netflix_results.csv)
+  - PrefLib ID: 00004
+  - Details: Massive movie rating preferences (3-4 candidates, up to 14,081 voters).
+
+* 4.py -> T-Shirt Design Selection (shirt_results.csv)
+  - PrefLib ID: 00012
+  - Details: Small scale profile (11 candidates, 30 voters).
+
+* 5.py -> Clean Web Search Meta-Rankings (cleanweb_results.csv)
+  - PrefLib ID: 00015
+  - Details: Broad candidate profile (up to 242 alternatives, 4-5 expert voters).
+
+
+------------------------------------------------------------------------
+3. CONFIGURE YOUR PATH IN PLOT.PY
+------------------------------------------------------------------------
+Make sure the beginning of your 'plot.py' handles the local directory using 
+an absolute path to safely join the files together:
+
+    import os
+    import pandas as pd
+
+    BASE_DIR = r"D:\PYTHON\Project - Greedy"
+
+    agh_data  = pd.read_csv(os.path.join(BASE_DIR, "agh_results.csv"))
+    dots_data = pd.read_csv(os.path.join(BASE_DIR, "dots_results.csv"))
+    net_data  = pd.read_csv(os.path.join(BASE_DIR, "netflix_results.csv"))
+    shirt_data= pd.read_csv(os.path.join(BASE_DIR, "shirt_results.csv"))
+    web_data  = pd.read_csv(os.path.join(BASE_DIR, "cleanweb_results.csv"))
+    syn_data  = pd.read_csv(os.path.join(BASE_DIR, "synthetic_all_rules.csv"))
+
+
+------------------------------------------------------------------------
+4. HOW TO RUN THE SIMULATION
+------------------------------------------------------------------------
+Step 1: Open your Command Prompt (cmd) on your computer.
+
+Step 2: Navigate to your specific working folder by running:
+        cd /d D:\PYTHON\Project - Greedy
+
+Step 3: Install required data tools if they aren't already set up:
+        pip install pandas matplotlib numpy
+
+Step 4: Generate all missing data sheets sequentially (skip if done):
+        python 1.py
+        python 2.py
+        python 3.py
+        python 4.py
+        python 5.py
+        python syn.py
+
+Step 5: Run your master plotting code to output the figures:
+        python plot.py
+
+Your publication figures (fig_scatter_real.pdf and fig_scatter_synthetic.pdf) 
+will be built and saved instantly inside the folder!
+========================================================================

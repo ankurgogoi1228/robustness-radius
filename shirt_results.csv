@@ -1,0 +1,4 @@
+File,Rule,Candidates,Voters,Winner,RunnerUpUsed,ScoreGap,RobustnessRadius,LP_Fractional,LP_Ceiling,GlobalLowerBound,TightBound,VarDelta,DeltaDistinctCount,MeanDelta
+00012-00000001.soc,plurality,11,30,0,9,1.0,1,0.5,1,1,True,0.432222,3,1.033333
+00012-00000001.soc,borda,11,30,9,5,11.0,1,0.6875,1,1,True,7.098889,8,10.366667
+00012-00000001.soc,3-approval,11,30,9,0,2.0,1,1.0,1,1,True,0.595556,3,1.066667
